@@ -1,0 +1,222 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(
+    1200px 820px at 50% 42%,
+    #101529 0%,
+    #070a14 55%,
+    #020308 100%
+  );
+  font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+  color: #e9edf5;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+/* 标题（与 MDN 原版一致的隐形描边字） */
+h1 {
+  position: absolute;
+  margin: 0;
+  top: 6px;
+  right: 14px;
+  font-size: 2rem;
+  letter-spacing: -1px;
+  color: transparent;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+}
+
+/* ---------- 计分器 ---------- */
+#hud {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 14px 18px 12px;
+  min-width: 158px;
+  border-radius: 14px;
+  background: rgba(14, 18, 30, 0.62);
+  border: 1px solid rgba(120, 170, 255, 0.22);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 0 24px rgba(80, 140, 255, 0.07);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.hud-title {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #8fa3c4;
+}
+
+.hud-count {
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+#count {
+  display: inline-block;
+  transform-origin: left center;
+  font-size: 40px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(120, 190, 255, 0.85);
+}
+
+.hud-total {
+  margin-left: 6px;
+  font-size: 15px;
+  color: #6c7f9e;
+}
+
+.hud-bar {
+  margin-top: 9px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.hud-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #38e8ff, #7a5cff 55%, #ff3d81);
+  transition: width 0.22s ease, opacity 0.3s ease;
+}
+
+.hud-time {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #7f92ae;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 底部提示 ---------- */
+#tip {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 18px;
+  width: max-content;
+  max-width: 92vw;
+  font-size: 12.5px;
+  line-height: 1.9;
+  text-align: center;
+  color: #93a4bf;
+  border-radius: 16px;
+  background: rgba(14, 18, 30, 0.5);
+  border: 1px solid rgba(120, 170, 255, 0.14);
+  pointer-events: none;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 13px;
+  margin: 0 1px;
+  padding: 1px 5px;
+  font: inherit;
+  font-size: 11.5px;
+  text-align: center;
+  color: #cfdcf2;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+/* ---------- 通关面板 ---------- */
+#win {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(58, 34, 110, 0.62),
+    rgba(3, 4, 9, 0.82) 68%
+  );
+  transition: opacity 0.35s ease;
+}
+
+#win.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.win-card {
+  padding: 32px 42px;
+  text-align: center;
+  border-radius: 20px;
+  background: rgba(16, 20, 34, 0.9);
+  border: 1px solid rgba(150, 130, 255, 0.32);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6), 0 0 60px rgba(120, 90, 255, 0.18) inset;
+}
+
+.win-card h2 {
+  margin: 0 0 10px;
+  font-size: 30px;
+  text-shadow: 0 0 24px rgba(180, 150, 255, 0.7);
+}
+
+.win-card p {
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: #a9b8d4;
+}
+
+.win-card strong {
+  color: #7ce7ff;
+}
+
+#again {
+  padding: 11px 26px;
+  font-size: 15px;
+  font-family: inherit;
+  color: #0a0d16;
+  cursor: pointer;
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #6ff0ff, #9c7bff);
+  box-shadow: 0 8px 24px rgba(120, 140, 255, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#again:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(120, 140, 255, 0.6);
+}
+
+@media (max-width: 720px) {
+  h1 {
+    display: none;
+  }
+  .mouse-tip {
+    display: none;
+  }
+  #tip {
+    font-size: 11.5px;
+    line-height: 1.8;
+    max-width: 94vw;
+    padding: 7px 12px;
+    bottom: 8px;
+  }
+  #count {
+    font-size: 32px;
+  }
+}
